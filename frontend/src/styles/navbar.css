@@ -1,0 +1,143 @@
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(5, 5, 5, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.navbar {
+  height: 84px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.lockyn-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lockyn-logo {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  background: linear-gradient(145deg, #1d1d1d, #080808);
+  color: white;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.lockyn-logo svg {
+  width: 30px;
+  height: 30px;
+}
+
+.brand-link:hover .lockyn-logo {
+  transform: rotate(-7deg);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.lockyn-wordmark {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  color: #fff;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.navbar-links > a:not(.navbar-cta) {
+  font-size: 13px;
+  font-weight: 500;
+  color: #a6a6a6;
+  transition: color 0.25s ease;
+}
+
+.navbar-links > a:not(.navbar-cta):hover {
+  color: #fff;
+}
+
+.navbar-cta {
+  font-size: 13px;
+  padding: 12px 21px;
+}
+
+.mobile-menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #151515;
+}
+
+.mobile-menu-toggle span {
+  display: block;
+  height: 2px;
+  margin: 5px 0;
+  background: white;
+}
+
+@media (max-width: 760px) {
+  .navbar {
+    height: 72px;
+  }
+
+  .lockyn-wordmark {
+    font-size: 21px;
+  }
+
+  .mobile-menu-toggle {
+    display: block;
+  }
+
+  .navbar-links {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 20px 5% 28px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(8, 8, 8, 0.97);
+    backdrop-filter: blur(20px);
+  }
+
+  .navbar-links.is-open {
+    display: flex;
+  }
+
+  .navbar-links > a:not(.navbar-cta) {
+    padding: 15px 0;
+    font-size: 15px;
+  }
+
+  .navbar-cta {
+    margin-top: 12px;
+    align-self: flex-start;
+  }
+}
