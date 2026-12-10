@@ -1,4 +1,4 @@
-
+import { Link } from "react-router-dom";
 import { useState } from "react";
 import "../styles/navbar.css";
 
@@ -74,14 +74,14 @@ export default function Navbar() {
             How It Works
           </a>
 
-          <a
-            href="#get-started"
-            className="btn btn-primary navbar-cta"
-            onClick={closeMenu}
-          >
-            Get Started
-            <span aria-hidden="true">↗</span>
-          </a>
+          <Link
+  to="/login"
+  className="btn btn-primary navbar-cta"
+  onClick={closeMenu}
+>
+  Get Started
+  <span aria-hidden="true">↗</span>
+</Link>
         </div>
       </nav>
     </header>

@@ -1,12 +1,16 @@
 
+import { Routes, Route, Link } from "react-router-dom";
+import Dashboard from "./pages/Dashboard";
 import Navbar from "./components/Navbar";
 import DocumentNetwork from "./components/DocumentNetwork";
 import ProblemSolution from "./components/ProblemSolution";
+import Login from "./pages/Login";
+import Documents from "./pages/Documents";
 
-function App() {
+// Existing landing page
+function Home() {
   return (
     <>
-      {/* LOCKYN Navigation */}
       <Navbar />
 
       <main id="home">
@@ -60,31 +64,37 @@ function App() {
             authorized to see.
           </p>
 
-          <a
-            className="btn btn-primary"
-            href="#get-started"
-          >
+          {/* Functional Get Started navigation */}
+          <Link className="btn btn-primary" to="/login">
             Get Started
             <span aria-hidden="true">↗</span>
-          </a>
+          </Link>
         </section>
 
-        {/* Animated Secure Document Network */}
+        {/* Existing animated network */}
         <section
           className="container"
           id="platform"
-          style={{
-            paddingBottom: "100px",
-          }}
+          style={{ paddingBottom: "100px" }}
         >
           <DocumentNetwork />
         </section>
 
-        {/* Problem vs Solution Section */}
+        {/* Existing comparison section */}
         <ProblemSolution />
       </main>
     </>
   );
 }
 
-export default App;
+// Main routing configuration
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/dashboard" element={<Dashboard />} />
+      <Route path="/documents" element={<Documents />} />
+    </Routes>
+  );
+}
