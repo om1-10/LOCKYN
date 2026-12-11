@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar";
 import DocumentNetwork from "./components/DocumentNetwork";
 import ProblemSolution from "./components/ProblemSolution";
 import Login from "./pages/Login";
+import Chat from "./pages/Chat";
 import Documents from "./pages/Documents";
 
 // Existing landing page
@@ -95,6 +96,7 @@ export default function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/dashboard" element={<Dashboard />} />
       <Route path="/documents" element={<Documents />} />
+      <Route path="/chat" element={<Chat />} />
     </Routes>
   );
 }

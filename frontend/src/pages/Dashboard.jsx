@@ -2,6 +2,7 @@
 import { useState } from "react";
 import DashboardSidebar from "../components/DashboardSidebar";
 import "../styles/dashboard.css";
+import { Link } from "react-router-dom";
 
 // Illustrative UI data only — not from PostgreSQL.
 const demoStats = [
@@ -134,9 +135,12 @@ export default function Dashboard() {
                   </p>
                   <h2>Recent Documents</h2>
                 </div>
-                <span className="dashboard-panel-tag">
-                  SAMPLE DATA
-                </span>
+                <Link
+  to="/documents"
+  className="dashboard-panel-action"
+>
+  View Vault <span aria-hidden="true">↗</span>
+</Link>
               </div>
 
               <div className="dashboard-document-list">
@@ -192,9 +196,13 @@ export default function Dashboard() {
                 authorized context.
               </p>
 
-              <span className="dashboard-coming-soon">
-                AI CHAT INTERFACE COMING NEXT
-              </span>
+             <Link
+  to="/chat"
+  className="dashboard-ai-action"
+>
+  Open LOCKYN AI
+  <span aria-hidden="true">↗</span>
+</Link>
             </div>
           </section>
 

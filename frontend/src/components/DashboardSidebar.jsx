@@ -69,11 +69,16 @@ export default function DashboardSidebar({
   Documents
 </NavLink>
 
-          <span className="sidebar-link sidebar-link-disabled">
-            <span className="sidebar-link-icon">◇</span>
-            AI Chat
-            <small>Soon</small>
-          </span>
+          <NavLink
+  to="/chat"
+  onClick={onClose}
+  className={({ isActive }) =>
+    `sidebar-link ${isActive ? "active" : ""}`
+  }
+>
+  <span className="sidebar-link-icon">◇</span>
+  AI Chat
+</NavLink>
         </nav>
 
         <div className="sidebar-bottom">
